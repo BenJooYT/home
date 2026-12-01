@@ -3,58 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>benjooyt.github.io — site index</title>
-<meta name="description" content="Every live GitHub Pages site under benjooyt.github.io, in one index.">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231a1613'/><rect x='3' y='4' width='10' height='1.5' fill='%23f7f3ea'/><rect x='3' y='7.25' width='10' height='1.5' fill='%23f7f3ea'/><rect x='3' y='10.5' width='6' height='1.5' fill='%239a3b1b'/></svg>">
+<title>benjooyt.github.io — specimen catalogue</title>
+<meta name="description" content="A specimen catalogue of every live GitHub Pages site under benjooyt.github.io, each plate printed in its own palette and typeface.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23f2ece0'/><rect x='2.5' y='3' width='11' height='2.4' fill='%23141210'/><rect x='2.5' y='6.6' width='11' height='2.4' fill='%236b6459'/><rect x='2.5' y='10.2' width='6.5' height='2.4' fill='%239a3b1b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap">
 <style>
+	/* ------------------------------------------------------------------
+	   One sheet. The masthead sits on the catalogue's own paper; each
+	   plate below is printed in the palette and face of the site it
+	   indexes. Every ink/paper pair, muted tone, and accent used as text
+	   was contrast-checked against that plate's own paper.
+	   ------------------------------------------------------------------ */
 	:root {
-		--paper: #f7f3ea;
-		--ink: #1a1613;
-		--muted: #6d6354;
-		--rule: #ded5c5;
-		--wash: rgba(26, 22, 19, 0.045);
+		--sheet: #e9e3d6;
+		--sheet-rose: #f2ece0;
+		--ink: #141210;
+		--muted: #6b6459;
+		--hair: #c9c0ae;
 		--accent: #9a3b1b;
-		--display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+		--serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 		--sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 		--mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-		color-scheme: light;
 	}
 
-	@media (prefers-color-scheme: dark) {
-		:root {
-			--paper: #14120f;
-			--ink: #efe9dd;
-			--muted: #a1978a;
-			--rule: #2c2620;
-			--wash: rgba(239, 233, 221, 0.055);
-			--accent: #e07a45;
-			color-scheme: dark;
-		}
-	}
-
-	* {
+	*,
+	*::before,
+	*::after {
 		box-sizing: border-box;
 	}
 
 	html {
 		-webkit-text-size-adjust: 100%;
+		scroll-behavior: smooth;
 	}
 
 	body {
 		margin: 0;
-		background: var(--paper);
+		background: var(--sheet);
 		color: var(--ink);
 		font-family: var(--sans);
 		font-size: 1rem;
-		line-height: 1.5;
+		line-height: 1.55;
 		-webkit-font-smoothing: antialiased;
 	}
 
-	.shell {
-		max-width: 61rem;
+	.sheet {
+		max-width: 76rem;
 		margin: 0 auto;
-		padding: 0 1.25rem 4rem;
+		padding: 0 1.6rem;
 	}
 
 	.skip {
@@ -65,300 +64,683 @@
 	.skip:focus {
 		left: 1rem;
 		top: 1rem;
-		z-index: 10;
-		padding: 0.6rem 1rem;
+		z-index: 30;
+		padding: 0.65rem 1rem;
 		background: var(--ink);
-		color: var(--paper);
+		color: var(--sheet-rose);
 		font-family: var(--mono);
 		font-size: 0.8rem;
 		text-decoration: none;
 	}
 
-	header {
-		padding: 5.5rem 0 2.5rem;
+	/* ---------------- masthead ---------------- */
+
+	.masthead {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 2rem 3.5rem;
+		align-items: end;
+		padding: 4.5rem 0 1.3rem;
+		border-bottom: 2px solid var(--ink);
 	}
 
-	.stamp {
+	.rule-top {
+		grid-column: 1 / -1;
 		display: flex;
 		flex-wrap: wrap;
-		align-items: baseline;
+		gap: 0.4rem 1.4rem;
 		justify-content: space-between;
-		gap: 0.5rem 1.5rem;
-		border-bottom: 1px solid var(--ink);
+		margin: 0;
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		color: var(--muted);
 		padding-bottom: 0.75rem;
 	}
 
-	.host {
-		margin: 0;
-		font-family: var(--mono);
-		font-size: 0.82rem;
-		letter-spacing: 0.04em;
-	}
-
-	.count {
-		margin: 0;
-		font-family: var(--mono);
-		font-size: 0.82rem;
-		color: var(--muted);
-		letter-spacing: 0.04em;
+	.rule-top b {
+		color: var(--ink);
+		font-weight: 600;
 	}
 
 	h1 {
-		margin: 1.6rem 0 0;
-		font-family: var(--display);
+		margin: 0;
+		font-family: var(--serif);
 		font-weight: 400;
-		font-size: clamp(2rem, 6.4vw, 3.35rem);
-		line-height: 1.08;
-		letter-spacing: -0.012em;
-		max-width: 20ch;
+		font-size: clamp(2.35rem, 6.5vw, 4.35rem);
+		line-height: 0.98;
+		letter-spacing: -0.022em;
+		text-wrap: balance;
 	}
 
-	.lede {
-		margin: 1.1rem 0 0;
-		max-width: 46ch;
-		color: var(--muted);
+	h1 em {
+		font-style: italic;
+	}
+
+	.standfirst {
+		margin: 1.2rem 0 0;
+		max-width: 44ch;
 		font-size: 1.02rem;
+		color: var(--muted);
+		text-wrap: pretty;
 	}
 
-	.index {
+	.colophon {
+		margin: 0;
+		text-align: right;
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		line-height: 1.9;
+		letter-spacing: 0.05em;
+		color: var(--muted);
+	}
+
+	.colophon b {
+		display: block;
+		color: var(--ink);
+		font-weight: 600;
+		letter-spacing: 0.13em;
+	}
+
+	.colophon .visits {
+		display: block;
+	}
+
+	.colophon .visits[hidden] {
+		display: none;
+	}
+
+	/* ---------------- plates ---------------- */
+
+	.plates {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
 
-	.index li {
-		border-top: 1px solid var(--rule);
-	}
-
-	.index li:first-child {
-		border-top-color: var(--ink);
-	}
-
-	.entry {
-		display: grid;
-		grid-template-columns: 3.25rem minmax(0, 1fr) auto;
-		gap: 0 1.25rem;
-		align-items: start;
-		padding: 1.7rem 0.4rem 1.7rem 0;
-		text-decoration: none;
-		color: inherit;
-		transition: background-color 160ms ease-out, padding-left 160ms ease-out;
-	}
-
-	.num {
-		font-family: var(--mono);
-		font-size: 0.78rem;
-		color: var(--muted);
-		padding-top: 0.55rem;
-		letter-spacing: 0.04em;
-	}
-
-	.body {
+	.plate {
 		display: block;
+		margin: 0 -1.6rem;
+		padding: 3.1rem 1.6rem 2.3rem;
+		text-decoration: none;
+		color: var(--plate-ink);
+		background: var(--plate-paper);
+		border-bottom: 1px solid var(--plate-hair);
+	}
+
+	.plate-inner {
+		display: grid;
+		grid-template-columns: 7.4rem minmax(0, 1fr) 15rem;
+		gap: 0 2rem;
+		align-items: start;
+	}
+
+	.plate-no {
+		margin: 0;
+		font-family: var(--plate-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--plate-muted);
+		padding-top: 1rem;
+		word-break: keep-all;
+		overflow-wrap: normal;
+		hyphens: none;
+	}
+
+	.plate-no b {
+		display: block;
+		margin-bottom: 0.45rem;
+		font-size: 1.55rem;
+		line-height: 1;
+		font-weight: 400;
+		letter-spacing: 0.02em;
+		color: var(--plate-ink);
+	}
+
+	.plate-path {
+		display: block;
+		font-size: 0.67rem;
+		letter-spacing: 0.02em;
+		text-transform: none;
+		white-space: nowrap;
+		overflow-wrap: normal;
+		word-break: keep-all;
+	}
+
+	.plate-main {
 		min-width: 0;
 	}
 
-	.name {
-		display: block;
-		font-family: var(--display);
-		font-size: clamp(1.35rem, 3.6vw, 1.75rem);
-		line-height: 1.2;
-		letter-spacing: -0.008em;
-		transition: color 160ms ease-out;
+	.plate-name {
+		display: inline-block;
+		font-family: var(--plate-display);
+		font-size: clamp(1.6rem, 4.1vw, 2.45rem);
+		line-height: 1.12;
+		font-weight: var(--plate-weight, 400);
+		letter-spacing: var(--plate-tracking, -0.015em);
+		color: var(--plate-ink);
+		padding-bottom: 0.15rem;
 		overflow-wrap: anywhere;
 	}
 
-	.desc {
+	/* the specimen rule: drawn in the site's own accent on hover */
+	.plate-name::after {
+		content: "";
 		display: block;
-		margin-top: 0.35rem;
-		color: var(--muted);
-		font-size: 0.95rem;
-		max-width: 52ch;
+		height: var(--plate-rule, 2px);
+		margin-top: 0.6rem;
+		background: var(--plate-accent);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
-	.path {
-		font-family: var(--mono);
-		font-size: 0.78rem;
-		color: var(--muted);
-		padding-top: 0.55rem;
-		white-space: nowrap;
-		transition: color 160ms ease-out, transform 160ms ease-out;
+	.plate:hover .plate-name::after,
+	.plate:focus-visible .plate-name::after {
+		transform: scaleX(1);
 	}
 
-	.entry:hover,
-	.entry:focus-visible {
-		background: var(--wash);
-		padding-left: 0.75rem;
+	.plate-desc {
+		margin: 0.9rem 0 0;
+		max-width: 47ch;
+		font-family: var(--plate-body);
+		font-size: 0.97rem;
+		line-height: 1.63;
+		color: var(--plate-muted);
+		text-wrap: pretty;
 	}
 
-	.entry:hover .name,
-	.entry:focus-visible .name,
-	.entry:hover .path,
-	.entry:focus-visible .path {
-		color: var(--accent);
+	.plate-desc b {
+		color: var(--plate-ink);
+		font-weight: 600;
 	}
 
-	.entry:hover .path,
-	.entry:focus-visible .path {
-		transform: translateX(-0.4rem);
+	/* ---------------- specimen data ---------------- */
+
+	.specimen {
+		margin: 0;
+		padding-top: 0.3rem;
+		font-family: var(--plate-mono);
+		font-size: 0.71rem;
+		line-height: 1.8;
+		letter-spacing: 0.03em;
+		color: var(--plate-muted);
 	}
 
-	.entry:focus-visible {
-		outline: 2px dashed var(--accent);
-		outline-offset: -2px;
+	.specimen div {
+		display: grid;
+		grid-template-columns: 3.9rem minmax(0, 1fr);
+		gap: 0.5rem;
+		padding: 0.32rem 0;
+		border-top: 1px solid var(--plate-hair);
 	}
 
-	footer {
-		margin-top: 3.25rem;
-		padding-top: 1.1rem;
-		border-top: 1px solid var(--rule);
+	.specimen div:first-child {
+		border-top: 0;
+		padding-top: 0;
+	}
+
+	.specimen dt {
+		font-size: 0.62rem;
+		letter-spacing: 0.11em;
+		text-transform: uppercase;
+		padding-top: 0.2rem;
+	}
+
+	.specimen dd {
+		margin: 0;
+		color: var(--plate-ink);
+		overflow-wrap: anywhere;
+	}
+
+	.swatches {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.5rem;
-		justify-content: space-between;
+		gap: 0.3rem;
+		padding-top: 0.12rem;
+	}
+
+	.swatches i {
+		display: block;
+		width: 0.95rem;
+		height: 0.95rem;
+		border: 1px solid var(--plate-hair);
+	}
+
+	.plate-go {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		margin-top: 0.4rem;
+		font-family: var(--plate-mono);
+		font-size: 0.69rem;
+		letter-spacing: 0.13em;
+		text-transform: uppercase;
+		color: var(--plate-accent-text);
+	}
+
+	.plate-go span {
+		transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.plate:hover .plate-go span,
+	.plate:focus-visible .plate-go span {
+		transform: translateX(0.3rem);
+	}
+
+	.plate:focus-visible {
+		outline: 2px dashed var(--plate-accent-text);
+		outline-offset: -6px;
+	}
+
+	/* ------------- each site's own palette ------------- */
+
+	/* 01 chaoticlovers: plum-black, crimson, blackletter */
+	.plate--chaoticlovers {
+		--plate-paper: #0a090b;
+		--plate-ink: #e7e1e4;
+		--plate-muted: #7d797c;
+		--plate-hair: #302e30;
+		--plate-accent: #b01b32;
+		--plate-accent-text: #cf5f7a;
+		--plate-display: "UnifrakturMaguntia", var(--serif);
+		--plate-body: var(--serif);
+		--plate-mono: var(--mono);
+		--plate-tracking: 0.015em;
+		--plate-rule: 3px;
+	}
+
+	/* 02 lieyabull-site: cream ledger, warm brown, old-style serif */
+	.plate--lieyabull {
+		--plate-paper: #fffdf6;
+		--plate-ink: #211d15;
+		--plate-muted: #75726b;
+		--plate-hair: #c3c1b9;
+		--plate-accent: #93351f;
+		--plate-accent-text: #93351f;
+		--plate-display: ui-serif, "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+		--plate-body: ui-serif, "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+		--plate-mono: var(--mono);
+		--plate-tracking: -0.012em;
+		--plate-rule: 1px;
+	}
+
+	/* 03 wordlist: paper white, study green, red rule */
+	.plate--wordlist {
+		--plate-paper: #faf8f4;
+		--plate-ink: #2e7d4f;
+		--plate-muted: #327f52;
+		--plate-hair: #e8e0d5;
+		--plate-accent: #c73e3a;
+		--plate-accent-text: #2e7d4f;
+		--plate-display: var(--sans);
+		--plate-body: var(--sans);
+		--plate-mono: var(--mono);
+		--plate-weight: 650;
+		--plate-tracking: -0.022em;
+		--plate-rule: 4px;
+	}
+
+	/* 04 browser-games: the arcade shell, amber signal */
+	.plate--browser-games {
+		--plate-paper: #0e0d0b;
+		--plate-ink: #ece7db;
+		--plate-muted: #7f7c75;
+		--plate-hair: #32302c;
+		--plate-accent: #f5a623;
+		--plate-accent-text: #f5a623;
+		--plate-display: var(--mono);
+		--plate-body: var(--sans);
+		--plate-mono: var(--mono);
+		--plate-weight: 700;
+		--plate-tracking: 0.005em;
+		--plate-rule: 3px;
+	}
+
+	/* 05 taiga-s1-android: instrument slate, steel blue */
+	.plate--taiga {
+		--plate-paper: #1d2029;
+		--plate-ink: #dfe4ee;
+		--plate-muted: #868a93;
+		--plate-hair: #42454e;
+		--plate-accent: #6cb2ff;
+		--plate-accent-text: #6cb2ff;
+		--plate-display: var(--sans);
+		--plate-body: var(--sans);
+		--plate-mono: var(--mono);
+		--plate-weight: 300;
+		--plate-tracking: -0.026em;
+		--plate-rule: 2px;
+	}
+
+	/* 06 magasepites-II: cool paper, amber (the pale amber is fill-only) */
+	.plate--magasepites {
+		--plate-paper: #f4f6fa;
+		--plate-ink: #1a1f2a;
+		--plate-muted: #6b6f77;
+		--plate-hair: #dde3ee;
+		--plate-accent: #e8a13d;
+		--plate-accent-text: #9d5a1b;
+		--plate-display: var(--sans);
+		--plate-body: var(--sans);
+		--plate-mono: var(--mono);
+		--plate-weight: 700;
+		--plate-tracking: -0.03em;
+		--plate-rule: 7px;
+	}
+
+	/* ---------------- footer ---------------- */
+
+	.foot {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 1rem 3rem;
+		align-items: end;
+		margin-top: 2.6rem;
+		padding: 1.45rem 0 4rem;
+		border-top: 2px solid var(--ink);
 		font-family: var(--mono);
-		font-size: 0.78rem;
+		font-size: 0.73rem;
+		line-height: 1.75;
+		letter-spacing: 0.04em;
 		color: var(--muted);
 	}
 
-	footer a {
-		color: var(--muted);
+	.foot p {
+		margin: 0;
+	}
+
+	.foot a {
+		color: var(--ink);
 		text-decoration: none;
-		border-bottom: 1px solid var(--rule);
+		border-bottom: 1px solid var(--hair);
+		padding-bottom: 1px;
 	}
 
-	footer a:hover,
-	footer a:focus-visible {
+	.foot a:hover,
+	.foot a:focus-visible {
 		color: var(--accent);
 		border-bottom-color: var(--accent);
 	}
 
-	footer a:focus-visible {
+	.foot a:focus-visible {
 		outline: 2px dashed var(--accent);
-		outline-offset: 3px;
+		outline-offset: 4px;
+	}
+
+	/* ---------------- responsive ---------------- */
+
+	@media (max-width: 64rem) {
+		.plate-inner {
+			grid-template-columns: 6.2rem minmax(0, 1fr);
+			gap: 0 1.5rem;
+		}
+
+		.specimen {
+			grid-column: 2;
+			margin-top: 1.35rem;
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0 1.6rem;
+		}
+
+		.specimen div {
+			grid-template-columns: 3.4rem minmax(0, 1fr);
+		}
 	}
 
 	@media (max-width: 40rem) {
-		header {
-			padding-top: 3.5rem;
+		.sheet {
+			padding: 0 1.25rem;
 		}
 
-		.entry {
-			grid-template-columns: 2.4rem minmax(0, 1fr);
-			gap: 0 0.75rem;
-			padding: 1.35rem 0.25rem 1.35rem 0;
+		.masthead {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.35rem;
+			padding-top: 2.5rem;
 		}
 
-		.num,
-		.path {
-			padding-top: 0.3rem;
+		.colophon {
+			text-align: left;
+			line-height: 1.8;
 		}
 
-		.path {
-			grid-column: 2;
-			margin-top: 0.55rem;
+		.colophon b {
+			display: inline;
+			margin-right: 0.5rem;
 		}
 
-		.desc {
-			font-size: 0.92rem;
+		.plate {
+			margin: 0 -1.25rem;
+			padding: 2.15rem 1.25rem 1.75rem;
+		}
+
+		.plate-inner {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+
+		.plate-no {
+			display: flex;
+			align-items: baseline;
+			gap: 0.5rem;
+			flex-wrap: wrap;
+			padding-top: 0;
+			margin-bottom: 0.75rem;
+		}
+
+		.plate-no b {
+			display: inline;
+			font-size: 0.8rem;
+			margin: 0;
+		}
+
+		.plate-path {
+			display: inline;
+			font-size: 0.67rem;
+			letter-spacing: 0.02em;
+		}
+
+		.specimen {
+			grid-column: 1;
+			grid-template-columns: minmax(0, 1fr);
+			margin-top: 1.2rem;
+		}
+
+		.plate-desc {
+			font-size: 0.94rem;
+		}
+
+		.foot {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.entry,
-		.name,
-		.path {
+		html {
+			scroll-behavior: auto;
+		}
+
+		.plate-name::after,
+		.plate-go span {
 			transition: none;
 		}
 
-		.entry:hover .path,
-		.entry:focus-visible .path {
+		.plate:hover .plate-go span,
+		.plate:focus-visible .plate-go span {
 			transform: none;
 		}
 	}
 </style>
 </head>
 <body>
-	<a class="skip" href="#index">Skip to the site index</a>
-	<div class="shell">
-		<header>
-			<div class="stamp">
-				<p class="host">benjooyt.github.io</p>
-				<p class="count">06 sites</p>
+	<a class="skip" href="#catalogue">Skip to the catalogue</a>
+	<div class="sheet">
+
+		<header class="masthead">
+			<p class="rule-top">
+				<span>Specimen catalogue &middot; <b>benjooyt.github.io</b></span>
+				<span>Six sites, six palettes</span>
+			</p>
+			<div>
+				<h1>Six sites, <em>each printed</em> in its own ink.</h1>
+				<p class="standfirst">Every plate below is set in the palette and typeface of the site it indexes. Nothing here is a screenshot, and each one opens in the same tab.</p>
 			</div>
-			<h1>Everything I've put on GitHub Pages, still running.</h1>
-			<p class="lede">Six project sites on one host. All client-side, all load straight from the browser tab.</p>
+			<p class="colophon">
+				<b>Vol. 1</b>
+				06 plates<br>
+				00 downloads
+				<span class="visits" data-visits hidden>visits <span data-visit-count>&middot;&middot;&middot;</span></span>
+			</p>
 		</header>
 
 		<main>
-			<ol class="index" id="index">
+			<ol class="plates" id="catalogue">
+
 				<li>
-					<a class="entry" href="https://benjooyt.github.io/chaoticlovers/">
-						<span class="num">01</span>
-						<span class="body">
-							<span class="name">chaoticlovers</span>
-							<span class="desc">One page shared by two people: a counter of days together, and a wall either of us can write on.</span>
-						</span>
-						<span class="path">/chaoticlovers</span>
+					<a class="plate plate--chaoticlovers" href="https://benjooyt.github.io/chaoticlovers/" aria-label="chaoticlovers — open site">
+						<div class="plate-inner">
+							<p class="plate-no"><b>01</b><span class="plate-path">/chaoticlovers</span></p>
+							<div class="plate-main">
+								<span class="plate-name">chaoticlovers</span>
+								<p class="plate-desc">One page kept by two people: a running count of the days together, and a wall either of them can write on. <b>Needs JavaScript</b> for the counter and the wall.</p>
+							</div>
+							<dl class="specimen">
+								<div><dt>Ink</dt><dd class="swatches"><i style="background:#b01b32"></i><i style="background:#cf5f7a"></i><i style="background:#7d797c"></i></dd></div>
+								<div><dt>Face</dt><dd>Blackletter</dd></div>
+								<div><dt>Reads</dt><dd>EN</dd></div>
+								<div><dt>Go</dt><dd class="plate-go">Open site <span>&rarr;</span></dd></div>
+							</dl>
+						</div>
 					</a>
 				</li>
+
 				<li>
-					<a class="entry" href="https://benjooyt.github.io/lieyabull-site/">
-						<span class="num">02</span>
-						<span class="body">
-							<span class="name">lieyabull-site</span>
-							<span class="desc">Workshop shelf: Minecraft contraptions, arcade picks, and the latest notes. Reads in English or Hungarian.</span>
-						</span>
-						<span class="path">/lieyabull-site</span>
+					<a class="plate plate--lieyabull" href="https://benjooyt.github.io/lieyabull-site/" aria-label="lieyabull-site — open site">
+						<div class="plate-inner">
+							<p class="plate-no"><b>02</b><span class="plate-path">/lieyabull-site</span></p>
+							<div class="plate-main">
+								<span class="plate-name">lieyabull-site</span>
+								<p class="plate-desc">A workshop shelf: Minecraft contraptions, arcade picks, and the newest notes. The whole log reads in <b>English or Hungarian</b>, whichever you pick.</p>
+							</div>
+							<dl class="specimen">
+								<div><dt>Ink</dt><dd class="swatches"><i style="background:#93351f"></i><i style="background:#012169"></i><i style="background:#c8102e"></i><i style="background:#477050"></i></dd></div>
+								<div><dt>Face</dt><dd>Iowan</dd></div>
+								<div><dt>Reads</dt><dd>EN &middot; HU</dd></div>
+								<div><dt>Go</dt><dd class="plate-go">Open site <span>&rarr;</span></dd></div>
+							</dl>
+						</div>
 					</a>
 				</li>
+
 				<li>
-					<a class="entry" href="https://benjooyt.github.io/wordlist/">
-						<span class="num">03</span>
-						<span class="body">
-							<span class="name">wordlist</span>
-							<span class="desc">Hungarian to English vocab trainer. Pick a book, drill its units as flashcards, then run the 20-words-in-fifteen-minutes typing sprint.</span>
-						</span>
-						<span class="path">/wordlist</span>
+					<a class="plate plate--wordlist" href="https://benjooyt.github.io/wordlist/" aria-label="wordlist — open site">
+						<div class="plate-inner">
+							<p class="plate-no"><b>03</b><span class="plate-path">/wordlist</span></p>
+							<div class="plate-main">
+								<span class="plate-name">wordlist</span>
+								<p class="plate-desc">Hungarian&nbsp;&rarr;&nbsp;English vocabulary drill. Take a book, work its units as flashcards, then run <b>20 words in five minutes</b> against the clock.</p>
+							</div>
+							<dl class="specimen">
+								<div><dt>Ink</dt><dd class="swatches"><i style="background:#2e7d4f"></i><i style="background:#c73e3a"></i><i style="background:#f2ede6"></i></dd></div>
+								<div><dt>Face</dt><dd>System sans</dd></div>
+								<div><dt>Reads</dt><dd>HU &rarr; EN</dd></div>
+								<div><dt>Go</dt><dd class="plate-go">Open site <span>&rarr;</span></dd></div>
+							</dl>
+						</div>
 					</a>
 				</li>
+
 				<li>
-					<a class="entry" href="https://benjooyt.github.io/browser-games/">
-						<span class="num">04</span>
-						<span class="body">
-							<span class="name">browser-games</span>
-							<span class="desc">Breakout Blast, Neon Drift, Neon Horde Solo, Pong Duo, Swarm Survival and Bastion Bros, playable with nothing to download.</span>
-						</span>
-						<span class="path">/browser-games</span>
+					<a class="plate plate--browser-games" href="https://benjooyt.github.io/browser-games/" aria-label="browser-games — open site">
+						<div class="plate-inner">
+							<p class="plate-no"><b>04</b><span class="plate-path">/browser-games</span></p>
+							<div class="plate-main">
+								<span class="plate-name">browser-games</span>
+								<p class="plate-desc">The arcade: <b>Breakout Blast, Neon Drift, Neon Horde Solo, Pong Duo, Swarm Survival and Bastion Bros</b>, all playable in the tab. Scores now stay on your own machine.</p>
+							</div>
+							<dl class="specimen">
+								<div><dt>Ink</dt><dd class="swatches"><i style="background:#f5a623"></i><i style="background:#ece7db"></i><i style="background:#6f675a"></i></dd></div>
+								<div><dt>Face</dt><dd>Monospace</dd></div>
+								<div><dt>Count</dt><dd>6 games</dd></div>
+								<div><dt>Go</dt><dd class="plate-go">Open site <span>&rarr;</span></dd></div>
+							</dl>
+						</div>
 					</a>
 				</li>
+
 				<li>
-					<a class="entry" href="https://benjooyt.github.io/taiga-s1-android/">
-						<span class="num">05</span>
-						<span class="body">
-							<span class="name">taiga-s1-android</span>
-							<span class="desc">A twin-cylinder engine modeled in 3D by an agent driving FreeCAD, entirely on an Android phone. Viewer, test run, and full parts list.</span>
-						</span>
-						<span class="path">/taiga-s1-android</span>
+					<a class="plate plate--taiga" href="https://benjooyt.github.io/taiga-s1-android/" aria-label="taiga-s1-android — open site">
+						<div class="plate-inner">
+							<p class="plate-no"><b>05</b><span class="plate-path">/taiga-s1-android</span></p>
+							<div class="plate-main">
+								<span class="plate-name">taiga-s1-android</span>
+								<p class="plate-desc">A twin-cylinder engine modelled in 3D by an agent driving FreeCAD, start to finish <b>on an Android phone</b>. Orbit the assembly, run one crank revolution, read the parts list.</p>
+							</div>
+							<dl class="specimen">
+								<div><dt>Ink</dt><dd class="swatches"><i style="background:#6cb2ff"></i><i style="background:#233147"></i><i style="background:#9aa3b5"></i></dd></div>
+								<div><dt>Face</dt><dd>System sans</dd></div>
+								<div><dt>View</dt><dd>3D &middot; WebGL</dd></div>
+								<div><dt>Go</dt><dd class="plate-go">Open site <span>&rarr;</span></dd></div>
+							</dl>
+						</div>
 					</a>
 				</li>
+
 				<li>
-					<a class="entry" href="https://benjooyt.github.io/magasepites-II/">
-						<span class="num">06</span>
-						<span class="body">
-							<span class="name">magasepites-II</span>
-							<span class="desc">Offline study companion for Magasépítés II (GS-5-17): lesson cards, quizzes, spaced review, and a simulated exam. In Hungarian.</span>
-						</span>
-						<span class="path">/magasepites-II</span>
+					<a class="plate plate--magasepites" href="https://benjooyt.github.io/magasepites-II/" aria-label="magasepites-II — open site">
+						<div class="plate-inner">
+							<p class="plate-no"><b>06</b><span class="plate-path">/magasepites-II</span></p>
+							<div class="plate-main">
+								<span class="plate-name">magasepites-II</span>
+								<p class="plate-desc">An offline study companion for Magas&eacute;p&iacute;t&eacute;s&nbsp;II (GS-5-17): lesson cards, quizzes, spaced review and a simulated exam. <b>Progress stays in your browser.</b></p>
+							</div>
+							<dl class="specimen">
+								<div><dt>Ink</dt><dd class="swatches"><i style="background:#e8a13d"></i><i style="background:#1a1f2a"></i><i style="background:#e05d5d"></i></dd></div>
+								<div><dt>Face</dt><dd>System sans</dd></div>
+								<div><dt>Reads</dt><dd>HU</dd></div>
+								<div><dt>Go</dt><dd class="plate-go">Open site <span>&rarr;</span></dd></div>
+							</dl>
+						</div>
 					</a>
 				</li>
+
 			</ol>
 		</main>
 
-		<footer>
-			<span>Site index for BenJooYT</span>
-			<span><a href="https://github.com/BenJooYT">github.com/BenJooYT</a></span>
+		<footer class="foot">
+			<p>Set from each site's own stylesheet. Six plates, one host, no tracking scripts.</p>
+			<p><a href="https://github.com/BenJooYT">github.com/BenJooYT</a></p>
 		</footer>
+
 	</div>
+
+	<script>
+		// Visit counter (Abacus hit counter). Counts at most once per browser per
+		// 30min: fresh visitors HIT (increment + show), recent visitors GET (show only).
+		// Stays hidden until a count loads; adblockers, offline, private-mode
+		// storage errors, or API failure fail silent, never an error.
+		(function () {
+			var row = document.querySelector("[data-visits]");
+			var el = document.querySelector("[data-visit-count]");
+			if (!row || !el) return;
+			var KEY = "home-visit-ts";
+			var WINDOW = 30 * 60 * 1000;
+			var last = 0;
+			try { last = +localStorage.getItem(KEY) || 0; } catch (e) {}
+			var fresh = Date.now() - last > WINDOW;
+			var endpoint = fresh ? "hit" : "get";
+			fetch("https://abacus.jasoncameron.dev/" + endpoint + "/home/visits")
+				.then(function (r) { if (!r.ok) throw new Error("bad status"); return r.json(); })
+				.then(function (d) {
+					if (typeof d.value !== "number") throw new Error("bad payload");
+					el.textContent = d.value.toLocaleString("en-US");
+					row.hidden = false;
+					if (fresh) { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+				})
+				.catch(function () {});
+		})();
+	</script>
 </body>
 </html>
